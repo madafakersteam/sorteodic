@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>Sorteo Fin de Año · Madafaker's Team</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Mountains+of+Christmas:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Mountains+of+Christmas:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--black:#0A0A0A;--card:#151515;--line:#2a2a2a;--red:#D0102A;--red-light:#FF3B4E;--white:#F5F5F5;--gray:#a8a8a8;--gold:#f5c542;--green:#1f8a4c;--pine:#0e3b24}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -81,6 +81,35 @@ button:disabled{opacity:.5}
 .win .nn{font-family:'Space Mono',monospace;font-size:24px;font-weight:700;color:var(--red-light)}
 .foot{text-align:center;color:#777;font-size:11px;margin-top:20px}
 .hidden{display:none!important}
+.gvid{margin:0 0 14px;border-radius:16px;overflow:hidden;border:2px solid var(--red);box-shadow:0 0 24px rgba(208,16,42,.45);background:#000}
+.gvid video,.gvid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.gvid .vt{padding:8px;text-align:center;font-weight:800;font-size:12px;letter-spacing:1.5px;color:#fff;background:rgba(208,16,42,.35)}
+.gfin{text-align:center;padding:14px 10px 12px;margin-bottom:14px;border-radius:18px;border:2px solid var(--bd);box-shadow:0 0 22px var(--gl);background:linear-gradient(180deg,var(--bg1),var(--bg2))}
+.gfin.t0{--bd:#ff4d63;--gl:rgba(255,45,77,.4);--glc:#ff2d4d;--st:#4a0712;--lb:#ffb3bd;--bg1:#3a0610;--bg2:#14030a}
+.gfin.t1{--bd:#ffffff;--gl:rgba(255,255,255,.25);--glc:#ffffff;--st:#222;--lb:#dddddd;--bg1:#232326;--bg2:#0c0c0e}
+.gfin.t2{--bd:#2fe089;--gl:rgba(47,224,137,.35);--glc:#2fe089;--st:#04301a;--lb:#8dffc3;--bg1:#0f2a1c;--bg2:#07140d}
+.gfin .gp{font-weight:900;letter-spacing:3px;font-size:13px;color:#fff;text-transform:uppercase}
+.gfin .gr{font-weight:800;letter-spacing:2px;font-size:10px;color:var(--lb);margin-top:9px}
+.gfin .gm{display:inline-block;margin-top:2px;white-space:nowrap;font-family:'Inter',sans-serif;font-weight:900;color:#fff;-webkit-text-stroke:3px var(--st);paint-order:stroke fill;text-shadow:0 0 10px var(--glc),0 0 24px var(--glc),0 0 40px var(--glc);line-height:1.05}
+.gfin .gn{font-family:'Inter',sans-serif;font-weight:900;font-size:clamp(20px,6vw,28px);color:#fff;line-height:1.1;word-break:break-all}
+.gfin .gsep{height:1px;margin:10px 22px 0;background:linear-gradient(90deg,transparent,var(--bd),transparent)}
+.gfin .gnum{font-family:'Space Mono',monospace;font-size:12px;color:var(--lb);margin-top:6px}
+.gsup{border-radius:18px;border:2px solid #fff;background:linear-gradient(180deg,#232326,#0c0c0e);padding:14px 12px;margin-bottom:14px;box-shadow:0 0 20px rgba(255,255,255,.2)}
+.gsup h3{text-align:center;font-weight:900;letter-spacing:3px;font-size:13px;margin-bottom:2px}
+.gsup .gs{text-align:center;font-size:11px;color:#bbb;margin-bottom:6px}
+.gsup .sr{display:flex;align-items:center;gap:8px;padding:9px 10px;margin-top:6px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);font-size:15px}
+.gsup .sr b{font-weight:900;min-width:92px}
+.gsup .sr .sn{font-family:'Space Mono',monospace;font-weight:700}
+.gsup .sr .su{margin-left:auto;font-weight:800;word-break:break-all;text-align:right}
+.gcomp{border-radius:18px;border:2px solid var(--green);background:rgba(15,42,28,.55);padding:14px 12px;margin-bottom:6px}
+.gcomp h3{text-align:center;font-weight:900;letter-spacing:3px;font-size:13px;margin-bottom:8px}
+.gcomp .cp{padding:10px 8px;margin-top:8px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15)}
+.gcomp .ct{font-weight:800;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.gcomp .ok{color:#35d07a}.gcomp .pe{color:#ffd24d}
+.gcomp .imgs{display:flex;gap:8px;margin-top:8px}
+.gcomp .imgs a{flex:1;min-width:0;text-align:center;font-size:10px;color:#bbb;text-decoration:none}
+.gcomp .imgs img{display:block;width:100%;height:150px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.3);margin-bottom:3px}
+
 
 /* pinos al pie */
 .forest{position:fixed;left:0;right:0;bottom:0;height:120px;z-index:2;pointer-events:none}
@@ -130,7 +159,10 @@ button:disabled{opacity:.5}
 
   <div class="card red hidden" id="gCard">
     <h2>🏆 Ganadores</h2>
+    <div id="gVideo"></div>
     <div id="gList"></div>
+    <div id="gSup"></div>
+    <div id="gComp"></div>
   </div>
 
   <div class="foot">🎅 Felices fiestas · Madafaker's Team · Los datos se actualizan automáticamente</div>
@@ -160,6 +192,11 @@ button:disabled{opacity:.5}
 /* ============ CONFIGURACIÓN ============ */
 const API = 'https://script.google.com/macros/s/AKfycbzBtxYx59fpPFwAgVet2FgySWR-nGiMcRKge6gjV1JlwwWXOrW68Ipv6njyND-eId-a/exec';   // la MISMA URL /exec de Apps Script
 const FECHA_SORTEO = '2026-12-30T20:00:00-03:00'; // 30 de diciembre, 20:00 hs (hora Argentina)
+/* VIDEO DEL SORTEO: pegá acá el link (YouTube o Google Drive) o la ruta de un mp4 subido al repo. Vacío = no se muestra */
+const VIDEO_SORTEO = '';
+/* COMPROBANTES: carpeta del repo con las fotos. Nombres: premio1-usuario.jpg, premio1-agente.jpg ... premio6-agente.jpg */
+const CARPETA_COMPROBANTES = 'comprobantes/';
+const CANT_PREMIOS = 6;
 /* ======================================= */
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -207,7 +244,7 @@ function tick() {
   $('cdM').textContent = p2(Math.floor(s % 3600 / 60));
   $('cdS').textContent = p2(s % 60);
 }
-tick(); const tm = setInterval(tick, 1000);
+const tm = setInterval(tick, 1000); tick();
 
 async function cargarConfig() {
   try {
@@ -220,12 +257,61 @@ async function cargarConfig() {
 async function cargarStats() {
   try { const s = await api({ action: 'stats' }); if (s.total != null) $('cTotal').textContent = fmt(s.total); } catch (e) {}
 }
+function pintarVideo() {
+  const box = $('gVideo'); if (!box) return;
+  const v = (VIDEO_SORTEO || '').trim();
+  if (!v) { box.innerHTML = ''; return; }
+  if (box.dataset.v === v) return; box.dataset.v = v;
+  let h = '', m;
+  if ((m = v.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/))) h = '<iframe src="https://www.youtube.com/embed/' + m[1] + '" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>';
+  else if ((m = v.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) h = '<iframe src="https://drive.google.com/file/d/' + m[1] + '/preview" allow="autoplay" allowfullscreen></iframe>';
+  else h = '<video src="' + esc(v) + '" controls playsinline preload="metadata"></video>';
+  box.innerHTML = '<div class="gvid">' + h + '<div class="vt">🎬 MIRÁ EL SORTEO COMPLETO</div></div>';
+}
+const tema = o => 't' + (((6 - o) % 3) + 3) % 3;   // 6°=rojo, 5°=blanco, 4°=verde, 3°=rojo, 2°=blanco, 1°=verde
+function ajustarMontosG() {
+  document.querySelectorAll('.gfin .gm').forEach(el => {
+    const max = el.parentElement.clientWidth - 40; if (max <= 0) return;
+    let sz = 64; el.style.fontSize = sz + 'px';
+    for (let i = 0; i < 12 && el.offsetWidth > max && sz > 22; i++) { sz -= 4; el.style.fontSize = sz + 'px'; }
+  });
+}
+addEventListener('resize', ajustarMontosG);
+function existe(url) { return new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = url; }); }
+async function pintarComprobantes() {
+  const box = $('gComp'); if (!box) return;
+  const t = Math.floor(Date.now() / 60000);
+  let h = '<div class="gcomp"><h3>🧾 COMPROBANTES DE PAGO</h3>';
+  for (let n = 1; n <= CANT_PREMIOS; n++) {
+    const u = CARPETA_COMPROBANTES + 'premio' + n + '-usuario.jpg?t=' + t, a = CARPETA_COMPROBANTES + 'premio' + n + '-agente.jpg?t=' + t;
+    const [eu, ea] = await Promise.all([existe(u), existe(a)]);
+    const ok = eu && ea;
+    h += '<div class="cp"><div class="ct"><span>' + n + '° PREMIO</span><span class="' + (ok ? 'ok' : 'pe') + '">' + (ok ? '✅ ABONADO' : (eu || ea ? '⏳ PAGO PARCIAL' : '⏳ PAGO PENDIENTE')) + '</span></div>' +
+      ((eu || ea) ? '<div class="imgs">' + (eu ? '<a href="' + u + '" target="_blank" rel="noopener"><img src="' + u + '" alt="Comprobante usuario">Usuario</a>' : '') + (ea ? '<a href="' + a + '" target="_blank" rel="noopener"><img src="' + a + '" alt="Comprobante agente">Agente</a>' : '') + '</div>' : '') + '</div>';
+  }
+  box.innerHTML = h + '</div>';
+}
 async function cargarGanadores() {
   try {
     const r = await api({ action: 'ganadoresPublicos' });
     if (!r.publicado || !r.lista.length) { $('gCard').classList.add('hidden'); return; }
     $('gCard').classList.remove('hidden');
-    $('gList').innerHTML = r.lista.map(g => '<div class="win' + (g.tipo === 'suplente' ? ' sup' : '') + '"><div><div class="p">' + esc(g.premio) + '</div><div class="u">@' + esc(g.usuario) + '</div></div><div class="nn">#' + n4(g.numero) + '</div></div>').join('');
+    pintarVideo();
+    const prem = r.lista.filter(g => g.tipo !== 'suplente').sort((a, b) => a.orden - b.orden);
+    const sups = r.lista.filter(g => g.tipo === 'suplente').sort((a, b) => a.orden - b.orden);
+    $('gList').innerHTML = prem.map(g => {
+      const p = String(g.premio || '').split(' · '), monto = p[1] || '', nn = parseInt(p[0]) || g.orden;
+      return '<div class="gfin ' + tema(g.orden) + '"><div class="gp">' + nn + '° PREMIO</div>' +
+        '<div class="gr">PARA EL USUARIO</div>' + (monto ? '<b class="gm">' + esc(monto) + '</b>' : '') + '<div class="gn">' + esc(g.usuario) + '</div><div class="gsep"></div>' +
+        '<div class="gr">PARA EL AGENTE</div>' + (monto ? '<b class="gm">' + esc(monto) + '</b>' : '') + '<div class="gn">' + esc(g.agente || '') + '</div>' +
+        '<div class="gnum">N° ' + n4(g.numero) + '</div></div>';
+    }).join('');
+    const primerSup = prem.length ? 6 : 0;
+    $('gSup').innerHTML = sups.length ? '<div class="gsup"><h3>SUPLENTES</h3><div class="gs">En este orden, si algún ganador no responde</div>' +
+      sups.map((g, i) => '<div class="sr"><b>Suplente ' + (i + 1) + ':</b><span class="sn">' + n4(g.numero) + '</span><span class="su">' + esc(g.usuario) + '</span></div>').join('') + '</div>' : '';
+    ajustarMontosG();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarMontosG);
+    pintarComprobantes();
   } catch (e) {}
 }
 
@@ -252,7 +338,8 @@ $('u').addEventListener('keydown', e => { if (e.key === 'Enter') buscar(); });
 if (API.indexOf('PEGAR_AQUI') === 0) { $('msg').textContent = 'Falta configurar la URL del script'; }
 else {
   cargarConfig(); cargarStats(); cargarGanadores();
-  setInterval(() => { if (!document.hidden) { cargarStats(); cargarGanadores(); } }, 30000);
+  // refresco LENTO (cada 3 a 5 minutos, distinto para cada persona) para no saturar el servidor con mucha gente conectada
+  (function lento() { setTimeout(() => { if (!document.hidden) { cargarStats(); cargarGanadores(); } lento(); }, 180000 + Math.random() * 120000); })();
 }
 </script>
 </body>
