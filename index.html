@@ -8,7 +8,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#0A0A0A">
 <title>Sorteo Fin de Año · Madafaker's Team</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Mountains+of+Christmas:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Mountains+of+Christmas:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--black:#0A0A0A;--card:#161616;--line:#2a2a2a;--red:#D0102A;--red-light:#FF3B4E;--white:#F5F5F5;--gray:#9a9a9a;--green:#2ecc71;--gold:#f5c542}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -66,6 +66,57 @@ input:focus{outline:none;border-color:var(--red)}
 .empty{color:var(--gray);text-align:center;font-size:13px;padding:16px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;border:1px solid var(--red);padding:10px 16px;border-radius:10px;font-size:13px;z-index:99;max-width:90%}
 .toast.err{background:#3a0b12}
+
+/* ===== BOLILLERO + TARJETAS (3 colores que rotan: rojo, blanco, verde) ===== */
+.bol{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;overflow:auto;background:#0a0a0a}
+.bol.t0{background:radial-gradient(circle at 50% 15%,#5a0a16 0%,#2a050b 50%,#0a0204 100%);--bd:#ff4d63;--gl:#ff2d4d;--st:#4a0712;--lb:#ffb3bd;--rb1:#ff5a6e;--rb2:#a30c20}
+.bol.t1{background:radial-gradient(circle at 50% 15%,#2c2c30 0%,#141416 55%,#050506 100%);--bd:#ffffff;--gl:#ffffff;--st:#222;--lb:#e6e6e6;--rb1:#6b6b72;--rb2:#25252a}
+.bol.t2{background:radial-gradient(circle at 50% 15%,#0f3a24 0%,#082014 55%,#030b07 100%);--bd:#2fe089;--gl:#2fe089;--st:#04301a;--lb:#8dffc3;--rb1:#2fbf74;--rb2:#0d6b3d}
+.bol canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bol .b-pr{position:relative;font-weight:900;font-size:clamp(22px,5vw,34px);letter-spacing:4px;color:#fff;line-height:1;text-transform:uppercase}
+.bol .b-sub{position:relative;color:var(--lb);font-weight:800;letter-spacing:3px;font-size:12px;margin:8px 0 16px;text-transform:uppercase}
+.bol .reels{position:relative;display:flex;gap:8px;justify-content:center;margin-bottom:14px;transition:all .5s}
+.bol .reel{width:clamp(50px,14vw,76px);height:clamp(76px,22vw,112px);display:flex;align-items:center;justify-content:center;border-radius:14px;
+  background:linear-gradient(180deg,var(--rb1),var(--rb2));border:3px solid var(--bd);box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 3px 0 rgba(255,255,255,.3);
+  font-family:'Space Mono',monospace;font-weight:700;font-size:clamp(34px,11vw,58px);color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.7);transition:all .5s}
+.bol .reel.fix{animation:pop .45s ease-out;background:linear-gradient(180deg,#fff,#d9d9d9);color:#111;text-shadow:none;box-shadow:0 0 24px var(--gl),0 8px 22px rgba(0,0,0,.55)}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.22)}100%{transform:scale(1)}}
+.bol.done .reel{width:42px;height:54px;font-size:28px;border-radius:10px}
+.bol.done .b-sub{display:none}
+.bol .b-card{position:relative;width:100%;max-width:460px;border-radius:20px;padding:12px 8px 12px;border:2px solid var(--bd);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.35));box-shadow:0 0 34px var(--gl),0 12px 30px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(26px) scale(.94);transition:all .7s cubic-bezier(.2,.9,.3,1.2)}
+.bol .b-card.show{opacity:1;transform:none}
+.bol .b-card>div,.bol .b-card>b{display:block}
+.bol .b-card>b.m{display:inline-block}
+.bol .rol{font-weight:800;letter-spacing:2px;font-size:11px;color:var(--lb);margin-top:8px}
+.bol .m,.resu .rm{display:inline-block;font-family:'Inter',sans-serif;font-weight:900;letter-spacing:-1px;line-height:1.05;white-space:nowrap;color:#fff;-webkit-text-stroke:4px var(--st,#333);paint-order:stroke fill;text-shadow:0 0 12px var(--gl),0 0 28px var(--gl),0 0 50px var(--gl)}
+.bol .b-card .m{font-size:60px}
+.bol .nom{font-family:'Inter',sans-serif;font-weight:900;font-size:clamp(22px,6vw,32px);color:#fff;line-height:1.1;word-break:break-all;margin-top:2px}
+.bol .sep{height:1px;margin:10px 24px 0;background:linear-gradient(90deg,transparent,var(--bd),transparent)}
+.bol .b-card .a{font-family:'Space Mono',monospace;font-size:12px;color:var(--lb);margin-top:6px}
+.bol .btn{position:relative;margin-top:14px;max-width:420px;opacity:0;transition:opacity .5s}
+.bol .btn.show{opacity:1}
+.bol .b-sup .nom{font-size:clamp(28px,8vw,44px)}
+/* resumen final */
+.resu{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(5,5,6,.93);opacity:0;transition:opacity .6s;--gl:#ff2d4d;--st:#4a0712}
+.resu.show{opacity:1}
+.resu .rbox{width:100%;max-width:560px;max-height:96vh;overflow:auto;border-radius:22px;padding:16px 12px 14px;text-align:center;border:2px solid #fff;background:linear-gradient(180deg,#1b1b1d,#09090a);box-shadow:0 0 40px rgba(255,255,255,.25);transform:scale(.92);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
+.resu.show .rbox{transform:none}
+.resu .rt{font-weight:900;letter-spacing:3px;font-size:13px;color:#fff;text-transform:uppercase;margin-bottom:8px}
+.resu .rg{padding:9px 6px;margin-top:8px;border-radius:14px;border:1.5px solid var(--bd)}
+.resu .rg.t0{--bd:#ff4d63;--gl:#ff2d4d;--st:#4a0712;background:rgba(255,45,77,.10)}
+.resu .rg.t1{--bd:#fff;--gl:#fff;--st:#222;background:rgba(255,255,255,.07)}
+.resu .rg.t2{--bd:#2fe089;--gl:#2fe089;--st:#04301a;background:rgba(47,224,137,.10)}
+.resu .rp{font-size:11px;font-weight:800;letter-spacing:2px;color:#ddd;text-transform:uppercase}
+.resu .rm{font-size:34px;margin:2px 0 4px}
+.resu .rg>b{display:block}
+.resu .rc{display:flex;gap:8px}
+.resu .rc>div{flex:1;min-width:0}
+.resu .rl{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#bbb}
+.resu .rn{font-weight:900;font-size:clamp(15px,4vw,20px);color:#fff;word-break:break-all;line-height:1.1}
+.resu .rs{margin-top:10px;font-size:12px;color:#ccc}
+.resu .btn{margin-top:12px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
 .mbox{background:var(--card);border:2px solid var(--red);border-radius:18px;padding:22px;width:100%;max-width:420px;text-align:center}
 .mbox .pr{color:var(--gold);font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:14px}
@@ -220,6 +271,7 @@ h2{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margi
         <h2>Sorteo en vivo</h2>
         <div id="winList"></div>
         <button class="btn" id="btnSortear">SORTEAR</button>
+        <button class="btn sec" id="btnResumen" style="display:none">🏆 Ver tarjeta final con los ganadores</button>
         <button class="btn sec" id="btnPublicar">📢 Publicar ganadores en la web</button>
         <div class="hint" id="pubEstado"></div>
       </div>
@@ -307,7 +359,7 @@ function tick() {
   $('cdM').textContent = p2(Math.floor(s % 3600 / 60));
   $('cdS').textContent = p2(s % 60);
 }
-tick(); const tm = setInterval(tick, 1000);
+const tm = setInterval(tick, 1000); tick();
 
 
 /* ---------- login ---------- */
@@ -614,35 +666,116 @@ $('btnSorteoEntrar').onclick = async () => {
   } catch (e) { $('sorteoMsg').textContent = 'No se pudo conectar'; }
   finally { $('btnSorteoEntrar').disabled = false; }
 };
+function siguienteOrden() {
+  const usados = {}; ganadores.forEach(g => { usados[g.orden] = 1; });
+  const nP = (CFG && CFG.premios) ? CFG.premios.length : 6, nS = (CFG && CFG.suplentes) || 0;
+  for (let o = nP; o >= 1; o--) if (!usados[o]) return o;
+  for (let o = nP + 1; o <= nP + nS; o++) if (!usados[o]) return o;
+  return 0;
+}
 function pintarGanadores(r) {
   ganadores = r.lista || [];
   $('winList').innerHTML = ganadores.length ? ganadores.map(g =>
     '<div class="win' + (g.tipo === 'suplente' ? ' sup' : '') + '"><span><b>' + esc(g.premio) + '</b><br>' + esc(g.usuario) + ' · @' + esc(g.nombre) + '</span><b>#' + n4(g.numero) + '</b></div>').join('') : '<div class="empty">Todavía no se sorteó nada</div>';
-  const total = ((CFG && CFG.premios) ? CFG.premios.length : 4) + ((CFG && CFG.suplentes) || 0);
-  $('btnSortear').disabled = ganadores.length >= total;
-  $('btnSortear').textContent = ganadores.length >= total ? 'SORTEO COMPLETO' : (ganadores.length < ((CFG && CFG.premios) ? CFG.premios.length : 4) ? 'SORTEAR ' + (CFG && CFG.premios ? CFG.premios[ganadores.length].toUpperCase() : 'PREMIO') : 'SORTEAR SUPLENTE');
+  const nP = (CFG && CFG.premios) ? CFG.premios.length : 6, sig = siguienteOrden();
+  const b = $('btnSortear');
+  if (!sig) { b.textContent = 'SORTEO COMPLETO'; b.disabled = true; }
+  else if (sig <= nP) { b.textContent = 'SORTEAR ' + (CFG && CFG.premios ? CFG.premios[sig - 1].toUpperCase() : sig + '° PREMIO'); b.disabled = false; }
+  else { b.textContent = 'SORTEAR SUPLENTE ' + (sig - nP); b.disabled = false; }
+  $('btnResumen').style.display = ganadores.filter(g => g.tipo === 'ganador').length >= nP ? '' : 'none';
   $('pubEstado').textContent = r.publicado ? '✅ Los ganadores ya están visibles en la web pública' : 'Los ganadores todavía NO se muestran en la web pública';
   $('btnPublicar').textContent = r.publicado ? '🙈 Ocultar ganadores de la web' : '📢 Publicar ganadores en la web';
   $('btnPublicar').dataset.pub = r.publicado ? '1' : '0';
 }
-function modal(html) {
-  const h = $('modalHost');
-  h.innerHTML = '<div class="modal"><div class="mbox">' + html + '<button class="btn" id="mCerrar">CONTINUAR</button></div></div>';
-  $('mCerrar').onclick = () => { h.innerHTML = ''; };
+/* ---------- bolillero animado ---------- */
+const tema = o => 't' + (((6 - o) % 3) + 3) % 3;   // 6°=rojo, 5°=blanco, 4°=verde, 3°=rojo, 2°=blanco, 1°=verde
+function partesPremio(g) { const p = String(g.premio || '').split(' · '); return { nombre: (p[0] || 'Premio').replace(/ premio/i, ' PREMIO'), monto: p[1] || '' }; }
+function ajustarMontoTarjeta(el) {
+  const max = el.parentElement.clientWidth - 40; let fs = 76;
+  el.style.fontSize = fs + 'px';
+  while (el.offsetWidth > max && fs > 22) { fs -= 3; el.style.fontSize = fs + 'px'; }
 }
+function animarBolillero(g) {
+  return new Promise(resolve => {
+    const host = $('modalHost'), sup = g.tipo === 'suplente';
+    const num = String(g.numero), dig = Math.max(4, num.length), fin = num.padStart(dig, '0');
+    const pp = partesPremio(g), nP = (CFG && CFG.premios) ? CFG.premios.length : 6;
+    const th = sup ? 't1' : tema(g.orden);
+    const cuerpo = sup
+      ? '<div class="b-card b-sup"><div class="rol">SUPLENTE ' + (g.orden - nP) + '</div><div class="nom">' + esc(g.usuario) + '</div><div class="a">Agente: ' + esc(g.nombre) + ' · N° ' + n4(g.numero) + '</div></div>'
+      : '<div class="b-card"><div class="rol">PARA EL USUARIO</div><b class="m">' + esc(pp.monto) + '</b><div class="nom">' + esc(g.usuario) + '</div><div class="sep"></div>' +
+        '<div class="rol">PARA EL AGENTE</div><b class="m">' + esc(pp.monto) + '</b><div class="nom">' + esc(g.nombre) + '</div><div class="a">N° ' + n4(g.numero) + '</div></div>';
+    host.innerHTML = '<div class="bol ' + th + '"><canvas id="bolCv"></canvas>' +
+      '<div class="b-pr">' + esc(sup ? 'Suplente ' + (g.orden - nP) : pp.nombre) + '</div><div class="b-sub">Sorteando…</div>' +
+      '<div class="reels">' + fin.split('').map(() => '<div class="reel">0</div>').join('') + '</div>' + cuerpo +
+      '<button class="btn" id="bolOk">CONTINUAR</button></div>';
+    const bol = host.querySelector('.bol');
+    const reels = [...host.querySelectorAll('.reel')], t0 = Date.now(), vivos = { n: reels.length };
+    reels.forEach((el, i) => {
+      const stop = t0 + 2600 + i * 1200;
+      (function loop() {
+        const falta = stop - Date.now();
+        if (falta <= 0) { el.textContent = fin[i]; el.classList.add('fix'); if (--vivos.n === 0) setTimeout(final, 700); return; }
+        el.textContent = Math.floor(Math.random() * 10);
+        setTimeout(loop, falta < 1100 ? 60 + (1100 - falta) / 5 : 55);
+      })();
+    });
+    function final() {
+      bol.classList.add('done');
+      host.querySelector('.b-card').classList.add('show');
+      host.querySelectorAll('.b-card .m').forEach(ajustarMontoTarjeta);
+      confeti(host.querySelector('#bolCv'));
+      setTimeout(() => host.querySelector('#bolOk').classList.add('show'), 1200);
+    }
+    $('bolOk').onclick = () => { host.innerHTML = ''; resolve(); };
+  });
+}
+function mostrarResumen() {
+  if (document.querySelector('.resu')) return;
+  const host = document.createElement('div'); host.className = 'resu';
+  const nP = (CFG && CFG.premios) ? CFG.premios.length : 6;
+  const lista = [...ganadores].filter(g => g.tipo === 'ganador').sort((a, b) => a.orden - b.orden);
+  const sups = [...ganadores].filter(g => g.tipo === 'suplente').sort((a, b) => a.orden - b.orden);
+  host.innerHTML = '<div class="rbox"><div class="rt">🏆 Ganadores del sorteo 🏆</div>' + lista.map(g => {
+    const p = partesPremio(g);
+    return '<div class="rg ' + tema(g.orden) + '"><div class="rp">' + esc(p.nombre) + ' · ' + esc(p.monto) + ' para cada uno</div><b class="rm">' + esc(p.monto) + '</b>' +
+      '<div class="rc"><div><div class="rl">USUARIO</div><div class="rn">' + esc(g.usuario) + '</div></div><div><div class="rl">AGENTE</div><div class="rn">' + esc(g.nombre) + '</div></div></div></div>';
+  }).join('') + (sups.length ? '<div class="rs"><b>Suplentes:</b> ' + sups.map(g => (g.orden - nP) + '. ' + esc(g.usuario)).join(' · ') + '</div>' : '') +
+    '<button class="btn" id="resuOk">CERRAR</button></div>';
+  document.body.appendChild(host);
+  host.querySelectorAll('.rm').forEach(el => { const max = el.parentElement.clientWidth - 8; let fs = 34; el.style.fontSize = fs + 'px'; while (el.offsetWidth > max && fs > 18) { fs -= 2; el.style.fontSize = fs + 'px'; } });
+  requestAnimationFrame(() => host.classList.add('show'));
+  host.querySelector('#resuOk').onclick = () => host.remove();
+}
+function confeti(cv) {
+  const ctx = cv.getContext('2d'); cv.width = cv.clientWidth; cv.height = cv.clientHeight;
+  const cols = ['#ffffff', '#ff4d63', '#2fe089', '#d9d9d9', '#ff2d4d', '#8dffc3'], ps = [];
+  for (let i = 0; i < 130; i++) ps.push({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .6, w: 6 + Math.random() * 7, h: 9 + Math.random() * 9, vy: 2.5 + Math.random() * 3.5, vx: -1.5 + Math.random() * 3, r: Math.random() * 6, vr: -.2 + Math.random() * .4, c: cols[i % cols.length] });
+  const ini = Date.now();
+  (function f() {
+    if (!cv.isConnected || Date.now() - ini > 7000) return;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; if (p.y > cv.height + 20 && Date.now() - ini < 4500) { p.y = -20; p.x = Math.random() * cv.width; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore(); });
+    requestAnimationFrame(f);
+  })();
+}
+$('btnResumen').onclick = mostrarResumen;
 let sorteando = false;
 $('btnSortear').onclick = async () => {
   if (sorteando) return;
-  const orden = ganadores.length + 1;
+  const orden = siguienteOrden();
+  if (!orden) return;
   sorteando = true; $('btnSortear').disabled = true;
   try {
     const g = await api({ action: 'sortear', orden }, CLAVE_S);
     if (g.error) { toast(g.error, true); return; }
-    modal('<div class="pr">' + esc(g.premio) + '</div><div class="big">#' + n4(g.numero) + '</div><div class="who">' + esc(g.usuario) + '</div><div class="un">@' + esc(g.nombre) + '</div>');
+    await animarBolillero(g);
     const r = await api({ action: 'ganadores' }, CLAVE_S);
     if (!r.error) pintarGanadores(r);
+    if (g.orden === 1) setTimeout(mostrarResumen, 5000);   // 5 segundos después de la última tarjeta
   } catch (e) { toast('Error de conexión, reintentá', true); }
-  finally { sorteando = false; if (ganadores.length) $('btnSortear').disabled = $('btnSortear').textContent === 'SORTEO COMPLETO'; else $('btnSortear').disabled = false; }
+  finally { sorteando = false; $('btnSortear').disabled = !siguienteOrden(); }
 };
 $('btnPublicar').onclick = async () => {
   const quiere = $('btnPublicar').dataset.pub === '1' ? '0' : '1';
